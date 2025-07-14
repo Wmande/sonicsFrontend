@@ -1,0 +1,545 @@
+@keyframes riseUp {
+  0% {
+    transform: translateY(200%); /* Start off-screen at the bottom */
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0); /* Final position */
+    opacity: 1;
+  }
+}
+
+.rise-up {@keyframes riseUp {
+  0% {
+    transform: translateY(200%); /* Start off-screen at the bottom */
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0); /* Final position */
+    opacity: 1;
+  }
+}
+
+.rise-up {
+  opacity: 0;
+  transform: translateY(200%);
+  transition: transform 0.6s , opacity 0.6s ;
+}
+
+.rise-up-visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: riseUp 0.6s forwards ease-out;
+}
+
+@keyframes popUp {
+    0% {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+  .pop-up {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: transform 0.6s ease-out, opacity 0.5s ease-out;
+  }
+  
+  .pop-up-visible {
+    opacity: 1;
+    transform: scale(1);
+    animation: popUp 0.6s forwards ease-out;
+  }
+
+  
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  .fade-in {
+    opacity: 0; /* Hidden by default */
+    transition: opacity 10.5s ease-out;
+  }
+  
+  .fade-in-visible {
+    opacity: 1;
+    animation: fadeIn 10.5s left;
+  }
+
+
+
+  @keyframes bounceIn {
+    0% {
+      opacity: 0;
+      transform: translateY(-200px);
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(30px);
+    }
+    80% {
+      transform: translateY(-10px);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+  
+  .bounce-in {
+    opacity: 0;
+    transform: translateY(-600px), translateY(600px), translateY(-100px),translateY(50px), translateY(-50px);
+    transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+  }
+  
+  .bounce-in-visible {
+    opacity: 1;
+    animation: bounceIn 0.8s forwards ease-out;
+  }
+  @keyframes marquee {
+    0% {
+      left: 0;
+    }
+    100% {
+      left: -100%;
+    }
+  }
+  
+
+  .marquee--inner {
+    
+    width: 200%;
+    position: relative;
+    overflow: hidden;
+    animation: marquee 30s linear infinite;
+    &:hover {
+      animation-play-state: paused;
+    }
+  }
+
+  /* .marquee--inners {
+    
+    width: 200%;
+    position: relative;
+    overflow: hidden;
+    animation: marquee 25s linear infinite;
+    &:hover {
+      animation-play-state: paused;
+    }
+  } */
+
+
+  @keyframes marqueee {
+    0% {
+      left: -100%;
+    }
+    100% {
+      left: 0;
+    }
+  }
+  
+
+  .marquee--innerr {
+    
+    width: 200%;
+    position: relative;
+    overflow: hidden;
+    animation: marqueee 20s linear infinite;
+    &:hover {
+      animation-play-state: paused;
+    }
+  }
+
+  /* .marquee--innerrs {
+    
+    width: 200%;
+    position: relative;
+    overflow: hidden;
+    animation: marqueee 25s linear infinite;
+    &:hover {
+      animation-play-state: paused;
+    }
+  }
+   */
+/* globals.css */
+/* globals.css */
+.player-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Basketball Court Texture */
+.basketball-court {
+  background: #d2a679; /* Light wood color */
+}
+
+.basketball-court::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cg opacity='0.2'%3E%3C!-- Half Court Lines --%3E%3Crect x='720' y='0' width='720' height='900' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='720' y1='0' x2='720' y2='900' stroke='%23ffffff' stroke-width='4'/%3E%3C!-- Free Throw Area --%3E%3Crect x='1080' y='300' width='360' height='300' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Ccircle cx='1260' cy='450' r='90' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3C!-- Basketball Rim --%3E%3Crect x='1380' y='50' width='20' height='100' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Ccircle cx='1390' cy='150' r='40' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='1390' y1='50' x2='1390' y2='110' stroke='%23ffffff' stroke-width='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Stadium Crowd */
+.stadium-crowd {
+  background: linear-gradient(180deg, #1e3a8a 0%, #111827 100%); /* Blue to dark gray */
+}
+
+.stadium-crowd::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cg opacity='0.15'%3E%3Cpath d='M0 900 L50 850 Q100 870 150 830 T250 850 T350 820 T450 860 T550 830 T650 870 T750 840 T850 860 T950 830 T1050 870 T1150 840 T1250 860 T1350 830 T1440 850 L1440 900 Z' fill='%23ffffff'/%3E%3Cpath d='M0 0 H1440 V200 Q1350 250 1250 220 T1050 260 T850 220 T650 250 T450 230 T250 260 T50 230 L0 200 Z' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure content stays above background */
+.typewriter-line {
+  position: relative;
+  
+  margin-bottom: 0.1em;
+}
+
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+}
+
+/* Clear text and animate on hover/tap */
+.groupp:hover .typewriter-active,
+.groupp.active .typewriter-active {
+  width: 0;
+  animation: typing 0.8s steps(20, end) forwards;
+  animation-delay: var(--delay);
+}
+
+/* Typing animation */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Show full text when not active */
+.groupp:not(:hover):not(.active) .typewriter {
+  width: 100%;
+  animation: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .typewriter-line {
+    margin-bottom: 0.25em;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .typewriter-line {
+    margin-bottom: 0.4em;
+  }
+}
+
+/* Card styles */
+
+
+/* .groupp:hover,
+.groupp.active {
+  background:rgba(156, 163, 175, 0.25)
+} */
+  opacity: 0;
+  transform: translateY(200%);
+  transition: transform 0.6s , opacity 0.6s ;
+}
+
+.rise-up-visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: riseUp 0.6s forwards ease-out;
+}
+
+@keyframes popUp {
+    0% {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+  .pop-up {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: transform 0.6s ease-out, opacity 0.5s ease-out;
+  }
+  
+  .pop-up-visible {
+    opacity: 1;
+    transform: scale(1);
+    animation: popUp 0.6s forwards ease-out;
+  }
+
+  
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  .fade-in {
+    opacity: 0; /* Hidden by default */
+    transition: opacity 10.5s ease-out;
+  }
+  
+  .fade-in-visible {
+    opacity: 1;
+    animation: fadeIn 10.5s left;
+  }
+
+
+
+  @keyframes bounceIn {
+    0% {
+      opacity: 0;
+      transform: translateY(-200px);
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(30px);
+    }
+    80% {
+      transform: translateY(-10px);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+  
+  .bounce-in {
+    opacity: 0;
+    transform: translateY(-600px), translateY(600px), translateY(-100px),translateY(50px), translateY(-50px);
+    transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+  }
+  
+  .bounce-in-visible {
+    opacity: 1;
+    animation: bounceIn 0.8s forwards ease-out;
+  }
+  @keyframes marquee {
+    0% {
+      left: 0;
+    }
+    100% {
+      left: -100%;
+    }
+  }
+  
+
+  .marquee--inner {
+    
+    width: 200%;
+    position: relative;
+    will-change: transform;
+    overflow: hidden;
+    animation: marquee 15s linear infinite;
+    &:hover {
+      animation-play-state: paused;
+    }
+  }
+
+  /* .marquee--inners {
+    
+    width: 200%;
+    position: relative;
+    overflow: hidden;
+    animation: marquee 25s linear infinite;
+    &:hover {
+      animation-play-state: paused;
+    }
+  } */
+
+
+  @keyframes marqueee {
+    0% {
+      left: -100%;
+    }
+    100% {
+      left: 0;
+    }
+  }
+  
+
+  .marquee--innerr {
+    
+    width: 200%;
+    position: relative;
+    will-change: transform;
+    overflow: hidden;
+    animation: marqueee 15s linear infinite;
+    &:hover {
+      animation-play-state: paused;
+    }
+  }
+
+  /* .marquee--innerrs {
+    
+    width: 200%;
+    position: relative;
+    overflow: hidden;
+    animation: marqueee 25s linear infinite;
+    &:hover {
+      animation-play-state: paused;
+    }
+  }
+   */
+/* globals.css */
+/* globals.css */
+.player-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Basketball Court Texture */
+.basketball-court {
+  background: #d2a679; /* Light wood color */
+}
+
+.basketball-court::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cg opacity='0.2'%3E%3C!-- Half Court Lines --%3E%3Crect x='720' y='0' width='720' height='900' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='720' y1='0' x2='720' y2='900' stroke='%23ffffff' stroke-width='4'/%3E%3C!-- Free Throw Area --%3E%3Crect x='1080' y='300' width='360' height='300' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Ccircle cx='1260' cy='450' r='90' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3C!-- Basketball Rim --%3E%3Crect x='1380' y='50' width='20' height='100' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Ccircle cx='1390' cy='150' r='40' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='1390' y1='50' x2='1390' y2='110' stroke='%23ffffff' stroke-width='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Stadium Crowd */
+.stadium-crowd {
+  background: linear-gradient(180deg, #1e3a8a 0%, #111827 100%); /* Blue to dark gray */
+}
+
+.stadium-crowd::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cg opacity='0.15'%3E%3Cpath d='M0 900 L50 850 Q100 870 150 830 T250 850 T350 820 T450 860 T550 830 T650 870 T750 840 T850 860 T950 830 T1050 870 T1150 840 T1250 860 T1350 830 T1440 850 L1440 900 Z' fill='%23ffffff'/%3E%3Cpath d='M0 0 H1440 V200 Q1350 250 1250 220 T1050 260 T850 220 T650 250 T450 230 T250 260 T50 230 L0 200 Z' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure content stays above background */
+.typewriter-line {
+  position: relative;
+  
+  margin-bottom: 0.1em;
+}
+
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+}
+
+/* Clear text and animate on hover/tap */
+.groupp:hover .typewriter-active,
+.groupp.active .typewriter-active {
+  width: 0;
+  animation: typing 0.8s steps(20, end) forwards;
+  animation-delay: var(--delay);
+}
+
+/* Typing animation */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Show full text when not active */
+.groupp:not(:hover):not(.active) .typewriter {
+  width: 100%;
+  animation: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .typewriter-line {
+    margin-bottom: 0.25em;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .typewriter-line {
+    margin-bottom: 0.4em;
+  }
+}
+.ball-spin {
+  animation: spin 4s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+/* Slow bounce animation for Ball */
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-bounce-slow {
+  animation: bounce-slow 3s ease-in-out infinite;
+}
+/* Card styles */
+
+
+/* .groupp:hover,
+.groupp.active {
+  background:rgba(156, 163, 175, 0.25)
+} */

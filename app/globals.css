@@ -1,24 +1,227 @@
-@import "tailwindcss";
-
-@theme {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fjalla+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fjalla+One&family=Raleway:ital,wght@0,100..900;1,100..900&family=Spectral+SC:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Badeen+Display&family=Fjalla+One&family=Raleway:ital,wght@0,100..900;1,100..900&family=Spectral+SC:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Badeen+Display&family=Fjalla+One&family=Raleway:ital,wght@0,100..900;1,100..900&family=Rubik+Bubbles&family=Spectral+SC:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+/* Apply smooth scrolling with delay */
+/* Smooth scrolling for the body */
+html {
+  scroll-behavior: smooth;
+  
+}
+
+/* Add these to prevent horizontal scrolling */
+html, body {
+  background-color: #ffffffe7;
+}
+
+/* Ensure components stay within bounds */
+.container {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+
+@media (max-width: 640px) {
+  .sidebar {
+    width: 30vw; /* Smaller on mobile */
+  }
+}
+/* Sections */
+/* div {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+  border-bottom: 1px solid #dee2e6;
+  overflow: hidden;
+} */
+
+/* Delayed scrolling effect */
+@keyframes delayedMove {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Default state for all elements */
+.scroll-content {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: delayedMove 0.5s ease-out;
+  animation-delay: 0.5s;
+  animation-fill-mode: forwards;
+}
+
+
+
+
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+.btn{
+  transition: transform 150ms;
+}
+.btn:hover {
+  transition: transform 150ms;
+  text-shadow: 0 0 8px var(--light-color);
+}
+.btn2 {
+  transition: transform 250ms;
+}
+.btn2:hover {
+  transition: transform 125ms;
+  transform: translateY(-4px);
+  text-shadow: 0 0 8px var(--light-color);
+}
+.upp{
+  position: absolute;
+}
+.boxz{
+  position: relative;
+}
+.fallin{
+  z-index: 1;
+}
+.front{
+  background-image: url('/prop.jpg');
+  height: 700px; 
+  background-repeat: no-repeat;
+}
+.eshu{
+  text-align: center;
+  vertical-align: middle;
+  line-height: 48px;  
+}
+.patan{
+  background-color: #EEEEEE;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='105' viewBox='0 0 80 105'%3E%3Cg fill-rule='evenodd'%3E%3Cg id='death-star' fill='%239C92AC' fill-opacity='0.4'%3E%3Cpath d='M20 10a5 5 0 0 1 10 0v50a5 5 0 0 1-10 0V10zm15 35a5 5 0 0 1 10 0v50a5 5 0 0 1-10 0V45zM20 75a5 5 0 0 1 10 0v20a5 5 0 0 1-10 0V75zm30-65a5 5 0 0 1 10 0v50a5 5 0 0 1-10 0V10zm0 65a5 5 0 0 1 10 0v20a5 5 0 0 1-10 0V75zM35 10a5 5 0 0 1 10 0v20a5 5 0 0 1-10 0V10zM5 45a5 5 0 0 1 10 0v50a5 5 0 0 1-10 0V45zm0-35a5 5 0 0 1 10 0v20a5 5 0 0 1-10 0V10zm60 35a5 5 0 0 1 10 0v50a5 5 0 0 1-10 0V45zm0-35a5 5 0 0 1 10 0v20a5 5 0 0 1-10 0V10z' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.slider-sidediv >.slider-side{
+  transition: transform 250ms ease-out;
+}
+.slider-sidediv >.slider-sideh{
+  transition: transform 250ms ease-out;
+}
+.slider-sidediv1:hover >.slider-sidediv >.slider-side{
+  transition: transform 250ms ease-in-out;
+  transform: translateY(-16px) rotate(-10deg);
+}
+.slider-sidediv1:hover >.slider-sidediv >.slider-sideh{
+  transition: transform 250ms ease-in-out;
+  transform: translateY(16px) rotate(10deg);
+}
+.bod{
+  bottom: 0;
+  border-radius: 0 200px 0 200px;
+}
+.bod2{
+  bottom: 0;
+  border-radius: 200px 0 200px 0;
+}
+/* .bod::before{
+  content:"";
+  display: block;
+  top: 0;
+  border-radius:50% 50% 0 0;
+  background: #000;
+}
+.bod::after{
+  content:"";
+  display: block;
+  top: 0;
+  border-radius:100% 50%;
+} */
+ .zee{
+  z-index: 1;
+ }
+ .Xmark{
+  margin-left:0;
+  position: relative;
+ 
+}
+.gvs{
+background-image: url("data:image/svg+xml,%3Csvg width='42' height='44' viewBox='0 0 42 44' xmlns='http://www.w3.org/2000/svg'%3E%3Cg id='Page-1' fill='none' fill-rule='evenodd'%3E%3Cg id='brick-wall' fill='%23f26e19' fill-opacity='0.35'%3E%3Cpath d='M0 0h42v44H0V0zm1 1h40v20H1V1zM0 23h20v20H0V23zm22 0h20v20H22V23z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+position: relative;
+}
+.vgs{
+background-color: #DFDBE5;
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Cpath fill='%239C92AC' fill-opacity='0.4' d='M1 3h1v1H1V3zm2-2h1v1H3V1z'%3E%3C/path%3E%3C/svg%3E");
+}
+.uel{
+  margin: 20px 30px;
+}
+.uel li{
+  display: inline-block;
+  margin: 6px 6px;
+  /* background: #ccc; */
+  width: 41px;
+  height: 41px;
+  border-radius: 50%;
+  text-align: center;
+  font-weight: 500;
+  line-height: 40px;
+  cursor: pointer;
+}
+
+.hah{
+  background-color: #000000;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 1600 800'%3E%3Cg fill-opacity='0.67'%3E%3Cpolygon fill='%230c0d0d' points='1600 160 0 460 0 350 1600 50'/%3E%3Cpolygon fill='%23181a1b' points='1600 260 0 560 0 450 1600 150'/%3E%3Cpolygon fill='%23242628' points='1600 360 0 660 0 550 1600 250'/%3E%3Cpolygon fill='%23303336' points='1600 460 0 760 0 650 1600 350'/%3E%3Cpolygon fill='%233C4043' points='1600 800 0 800 0 750 1600 450'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment: fixed;
+  background-size: cover;
+}
+/* globals.css */
+.typewriter {
+  overflow: hidden; /* Ensures the content is clipped */
+  white-space: nowrap; /* Keeps text on one line */
+  animation: typing 1.5s steps(30, end) forwards; /* Typing animation */
+}
+
+/* Typing animation keyframes */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Ensure the card container resets animation on hover */
+.group:hover .typewriter {
+  animation: typing 1.5s steps(30, end) forwards;
 }

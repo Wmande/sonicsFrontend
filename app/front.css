@@ -1,0 +1,159 @@
+
+.eshu {
+  animation: glow 3.0s infinite ease-in;
+  transition: transform 5000ms ease-in, opacity 4000ms ease-in;
+  opacity: 0.9; /* Starts slightly visible */
+  transform: scale(1); /* Start with a standard size */
+}
+.eshru {
+  
+  transition: transform 5000ms ease-in, opacity 4000ms ease-in;
+  opacity: 0.9; /* Starts slightly visible */
+  transform: scale(1); /* Start with a standard size */
+}
+
+.eshu:hover {
+  opacity: 1; /* Fully visible on hover */
+  transform: scale(1.05); /* Slightly bigger on hover */
+}
+.eshuu {
+  transition: transform 350ms ease-in-out; /* This ensures a smooth transition back */
+}
+.eshuu:hover{
+  transform: translateY(-8px);
+  transition: transform 350ms ease-out;
+}
+
+@keyframes glow {
+  0% {
+    filter: drop-shadow(0 0 2px #383838) drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #1E88E5) drop-shadow(0 0 5px #383838);
+  }
+  20% {
+    filter: drop-shadow(0 0 2px #383838) drop-shadow(0 0 4px #fff) drop-shadow(0 0 4px #F2F3F4) drop-shadow(0 0 10px #383838a2);
+  }
+  40% {
+    filter: drop-shadow(0 0 2px #383838) drop-shadow(0 0 4px #fff) drop-shadow(0 0 5px #F2F3F4) drop-shadow(0 0 10px #383838);
+  }
+  60% {
+    filter: drop-shadow(0 0 2px #383838) drop-shadow(0 0 4px #fff) drop-shadow(0 0 6px #F2F3F4) drop-shadow(0 0 10px #383838);
+  }
+  80% {
+    filter: drop-shadow(0 0 2px #383838) drop-shadow(0 0 4px #fff) drop-shadow(0 0 7px #F2F3F4) drop-shadow(0 0 10px #383838);
+  }
+  100% {
+    filter: drop-shadow(0 0 2px #383838) drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #F2F3F4) drop-shadow(0 0 10px #383838);
+  }
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  opacity: 0; /* Hidden by default */
+  transition: opacity 0.6s ease-out;
+}
+
+.fade-in-visible {
+  opacity: 1;
+  animation: fadeIn 2s forwards;
+}
+
+
+
+
+
+
+
+/* Customize slider container in slider.js*/
+
+
+
+
+
+.slider-container {
+  align-items: center;
+  justify-content: center;
+ width: 1000px; /* Change the slider background color */
+ padding: 20px; 
+;/* Add padding if needed */
+}
+
+/* Customize individual slides */
+.slick-slide div {
+  color: #ffffff; /* Text color inside the slides */
+  background-color: transparent; /* Background color of slides */
+  text-align: center;
+  padding: 10px;
+  border-radius: 10px; /* Optional: Add rounded corners */
+  transition: transform 0.3s ease;
+}
+
+.slick-slide div:hover {
+  transform: scale(1.1); /* Optional: Add hover effect */
+}
+
+/* Customize dots */
+.slick-dots li button:before {
+  color: #007bff; /* Change dot color */
+}
+
+.slick-dots li.slick-active button:before {
+  color: #ff0000; /* Change active dot color */
+}
+
+/* Customize arrows */
+.slick-prev,
+.slick-next {
+  color: #ffffff; /* Change arrow color */
+  background-color: #007bff; /* Add background to arrows */
+  border-radius: 50%; /* Optional: Make buttons circular */
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0.8; /* Adjust transparency */
+  z-index: 1; /* Ensure they appear above the slides */
+}
+
+.slick-prev:hover,
+.slick-next:hover {
+  opacity: 1; /* Fully opaque on hover */
+}
+
+.slick-prev:before,
+.slick-next:before {
+  font-size: 20px; /* Adjust arrow size */
+}
+
+
+/* front.css */
+.animate-slide-up {
+  animation: slide-up 0.8s ease-out forwards;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-400 {
+  animation-delay: 0.4s;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
