@@ -1,0 +1,189 @@
+"use client";
+
+import Link from "next/link";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import "../../app/globals.css";
+import "../../app/animate.css";
+import { faCircle } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Image from "next/image";
+import Ball from "../components/ball";
+import Nav2 from "../components/navhoops2";
+import FilterSubmissions from "../components/filterPlayers";
+import { getImageUrl } from "../../lib/cloudinary"; 
+
+const Submissions = () => {
+  const [team] = useState("Kisiwa Rockets"); // Change this to your desired team or get it from props
+  const [submissions, setSubmissions] = useState([]);
+  const [filteredSubmissions, setFilteredSubmissions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [activeId, setActiveId] = useState(null);
+
+  const fetchSubmissions = async () => {
+    try {
+      const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/submissions?team=${encodeURIComponent(team)}`
+      );
+      if (response.data.success) {
+        setSubmissions(response.data.data);
+        setFilteredSubmissions(response.data.data);
+      } else {
+        setError("Failed to load submissions.");
+      }
+    } catch (err) {
+      setError("Error fetching submissions: " + (err.response?.data?.error || err.message));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchSubmissions();
+  }, [team]);
+
+  const handleDelete = async (id) => {
+    if (!confirm("Are you sure you want to delete this?")) return;
+
+    try {
+      const response = await axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/api/submissions/${id}`);
+      if (response.data.success) {
+        setSubmissions((prev) => prev.filter((submission) => submission.id !== id));
+        setFilteredSubmissions((prev) => prev.filter((submission) => submission.id !== id));
+        alert("Submission deleted successfully");
+      } else {
+        setError("Failed to delete submission: " + response.data.error);
+      }
+    } catch (err) {
+      setError("Error deleting submission: " + (err.response?.data?.error || err.message));
+    }
+  };
+
+  const handleFilter = (filters) => {
+    const filtered = submissions.filter((submission) => {
+      const age = parseInt(submission.Age);
+      const minAge = filters.minAge ? parseInt(filters.minAge) : null;
+      const maxAge = filters.maxAge ? parseInt(filters.maxAge) : null;
+
+      return (
+        (filters.name === "" || submission.Name.toLowerCase().includes(filters.name.toLowerCase())) &&
+        (filters.position === "" || submission.Position.toLowerCase().includes(filters.position.toLowerCase())) &&
+        (filters.height === "" || submission.Height.toLowerCase().includes(filters.height.toLowerCase())) &&
+        (!minAge || age >= minAge) &&
+        (!maxAge || age <= maxAge) &&
+        (filters.status === "" || submission.Status === filters.status)
+      );
+    });
+    setFilteredSubmissions(filtered);
+  };
+
+  const handleSearch = (searchTerm) => {
+    const filtered = submissions.filter((submission) =>
+      submission.Name.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+    setFilteredSubmissions(filtered);
+  };
+
+  const toggleActive = (id) => {
+    setActiveId(activeId === id ? null : id);
+  };
+
+  const getStatusColor = (status) => {
+    switch (status) {
+      case "Active":
+        return "text-green-600";
+      case "Pending":
+        return "text-yellow-500";
+      case "Inactive":
+        return "text-yellow-800";
+      case "Injury":
+        return "text-red-500";
+      default:
+        return "text-gray-500";
+    }
+  };
+
+  if (loading)
+    return (
+      <div className="text-center p-4">
+        <Ball />
+        <h1 className="font-kalnia">Loading players...</h1>
+      </div>
+    );
+
+  if (error)
+    return <div className="text-center p-4 text-red-500">{error}</div>;
+
+  return (
+    <div className="max-w-6xl mx-auto p-4 relative z-10">
+      <FilterSubmissions onFilter={handleFilter} onSearch={handleSearch} />
+      {filteredSubmissions.length === 0 ? (
+        <p>No players found for {team}.</p>
+      ) : (
+        <div className="grid gap-2 grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4">
+          {filteredSubmissions.map((submission) => (
+            <div
+              key={submission.id}
+              className="border border-gray-200 p-2 rounded-lg shadow-sm hover:shadow-lg transition-shadow cursor-pointer groupp h-fit"
+              onMouseEnter={() => setActiveId(submission.id)}
+              onMouseLeave={() => setActiveId(null)}
+              onTouchStart={() => toggleActive(submission.id)}
+            >
+              <div className="relative z-10 mx-auto text-center">
+                {submission.imageUrl && (
+                  <div className="w-full h-28 sm:h-32 md:h-36 lg:h-42 xl:h-44 relative mb-1 overflow-hidden rounded">
+                    <img 
+                      src={submission.imageUrl}
+                      alt={`${submission.Name}'s image`} 
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        console.error('Failed to load image:', submission.imageUrl);
+                        e.target.src = '/kisiwa.jpeg'; // Optional: add a placeholder
+                      }}
+                    />
+                  </div>
+                )}
+                <div className="typewriter-line">
+                  <h2
+                    className={`text-xs sm:text-sm md:text-base font-semibold typewriter ${
+                      activeId === submission.id ? "typewriter-active" : ""
+                    }`}
+                    style={{ "--delay": "0s" }}
+                  >
+                    {submission.Name}
+                  </h2>
+                </div>
+                <div className="typewriter-line">
+                  <p className={`text-[10px] sm:text-xs md:text-sm typewriter ${activeId === submission.id ? "typewriter-active" : ""}`} style={{ "--delay": "1s" }}>
+                    Position: {submission.Position}
+                  </p>
+                </div>
+                <div className="typewriter-line">
+                  <p className={`text-[10px] sm:text-xs md:text-sm typewriter ${activeId === submission.id ? "typewriter-active" : ""}`} style={{ "--delay": "2s" }}>
+                    Height: {submission.Height}
+                  </p>
+                </div>
+                <div className="typewriter-line">
+                  <p className={`text-[10px] sm:text-xs md:text-sm typewriter ${activeId === submission.id ? "typewriter-active" : ""}`} style={{ "--delay": "3s" }}>
+                    Age: {submission.Age}
+                  </p>
+                </div>
+                <div className="typewriter-line">
+                  <p className={`text-[10px] sm:text-xs md:text-sm typewriter ${activeId === submission.id ? "typewriter-active" : ""}`} style={{ "--delay": "4s" }}>
+                    Status:{" "}
+                    <FontAwesomeIcon icon={faCircle} className={`${getStatusColor(submission.Status)} mr-1`} />
+                    {submission.Status}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default Submissions;

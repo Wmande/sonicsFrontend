@@ -1,18 +1,30 @@
-// FilterSubmissions.jsx
 import React, { useState } from "react";
-import { faFilter, faSliders } from "@fortawesome/free-solid-svg-icons";
+import { faSliders } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import '../../app/globals.css'
+import "../../app/globals.css";
 
 const FilterSubmissions = ({ onFilter, onSearch }) => {
+  const teamOptions = [
+    "Bungoma Poly",
+    "Cheptais Hunters",
+    "Chetambe Bulls",
+    "Team Seven",
+    "Jogoo Club",
+    "FSK Tigers",
+    "Kisiwa Rockets",
+    "Malaba Hawks",
+  ];
+
   const [filters, setFilters] = useState({
     name: "",
+    team: "",
     position: "",
     height: "",
     minAge: "",
     maxAge: "",
     status: "",
   });
+
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -27,7 +39,7 @@ const FilterSubmissions = ({ onFilter, onSearch }) => {
   const handleSearchChange = (e) => {
     const value = e.target.value;
     setSearchTerm(value);
-    onSearch(value); // Trigger search immediately as user types
+    onSearch(value);
   };
 
   const applyFilters = () => {
@@ -36,46 +48,43 @@ const FilterSubmissions = ({ onFilter, onSearch }) => {
   };
 
   const clearFilters = () => {
-    setFilters({
+    const cleared = {
       name: "",
+      team: "", // ✅ Fix: team should be a string, not an array
       position: "",
       height: "",
       minAge: "",
       maxAge: "",
       status: "",
-    });
-    onFilter({
-      name: "",
-      position: "",
-      height: "",
-      minAge: "",
-      maxAge: "",
-      status: "",
-    });
+    };
+    setFilters(cleared);
+    onFilter(cleared);
   };
 
   return (
     <div className="relative mb-4">
-      <div className="flex space-x-2">
+      <div className="flex flex-wrap gap-2 sm:flex-nowrap sm:items-center">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors flex items-center"
+          className="w-full sm:w-auto px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors flex items-center justify-center"
         >
           <FontAwesomeIcon icon={faSliders} className="mr-2" />
           <span className="font-kalnia text-[13px]">Filter players</span>
         </button>
+
         <input
           type="text"
           value={searchTerm}
           onChange={handleSearchChange}
           placeholder="Search by name..."
-          className="px-4 py-2 border border-gray-300 rounded-lg w-64 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="flex-1 max-w-2xl px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
         />
       </div>
 
       {isOpen && (
-        <div className="absolute z-20 mt-2 p-4 bg-white border border-gray-200 rounded-lg shadow-lg w-64">
+        <div className="absolute z-20 mt-2 p-4 bg-white border border-gray-200 rounded-lg shadow-xl w-[95vw] sm:w-72 max-w-md">
           <div className="space-y-3">
+            {/* Name */}
             <div>
               <label className="block text-sm font-medium text-gray-700">Name</label>
               <input
@@ -88,6 +97,25 @@ const FilterSubmissions = ({ onFilter, onSearch }) => {
               />
             </div>
 
+            {/* Team */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Team</label>
+              <select
+                name="team"
+                value={filters.team}
+                onChange={handleInputChange}
+                className="mt-1 w-full px-2 py-1 border rounded-md text-sm"
+              >
+                <option value="">All Teams</option>
+                {teamOptions.map((team) => (
+                  <option key={team} value={team}>
+                    {team}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Position */}
             <div>
               <label className="block text-sm font-medium text-gray-700">Position</label>
               <select
@@ -105,6 +133,7 @@ const FilterSubmissions = ({ onFilter, onSearch }) => {
               </select>
             </div>
 
+            {/* Height */}
             <div>
               <label className="block text-sm font-medium text-gray-700">Height</label>
               <input
@@ -117,6 +146,7 @@ const FilterSubmissions = ({ onFilter, onSearch }) => {
               />
             </div>
 
+            {/* Age */}
             <div>
               <label className="block text-sm font-medium text-gray-700">Age Range</label>
               <div className="flex space-x-2 mt-1">
@@ -141,6 +171,7 @@ const FilterSubmissions = ({ onFilter, onSearch }) => {
               </div>
             </div>
 
+            {/* Status */}
             <div>
               <label className="block text-sm font-medium text-gray-700">Status</label>
               <select
@@ -157,7 +188,8 @@ const FilterSubmissions = ({ onFilter, onSearch }) => {
               </select>
             </div>
 
-            <div className="flex justify-between">
+            {/* Buttons */}
+            <div className="flex justify-between pt-1">
               <button
                 onClick={applyFilters}
                 className="px-3 py-1 bg-green-500 text-white rounded-md hover:bg-green-600 text-sm"

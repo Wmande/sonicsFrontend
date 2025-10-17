@@ -1,10 +1,11 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react'
-import Gallery from '../gallery'
+import Gallery from '../components/gallery.js'
 import '../../app/animate.css'
 import '../../app/globals.css'
 import Mark from '../marke'
 import Marke from '../markee'
+
 export default function Event2() {
     const [isVisible, setIsVisible] = useState(false);
     const divRef = useRef(null);
@@ -31,7 +32,7 @@ export default function Event2() {
     }, []);
   return (
     <div
-   className='gvs mx-auto bg-[#3c4043] rounded-t-lg overflow-hidden'
+   className='gvs mx-auto rounded-t-lg overflow-hidden'
     >
         <div className=' max-w-7xl'>
           <div className='rounded-b-xl'><Gallery/></div>

@@ -72,11 +72,11 @@ const HomeContent = () => {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <label className="block text-center mb-1">Name:</label>
+          <label className="block text-sm font-medium leading-6 text-gray-900">Name:</label>
           <input
             type="text"
             name="name"
-            className="p-2 border border-sky-500 rounded-lg w-full"
+            className="cursor-pointer block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm"
             value={form.name}
             onChange={handleChange}
             required
@@ -84,11 +84,11 @@ const HomeContent = () => {
         </div>
 
         <div>
-          <label className="block text-center mb-1">Description:</label>
+          <label className="block text-sm font-medium leading-6 text-gray-900">Description:</label>
           <textarea
             type="text"
             name="description"
-            className="p-2 border border-sky-500 rounded-lg w-full"
+            className="cursor-pointer block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm"
             value={form.description}
             onChange={handleChange}
             required
@@ -96,11 +96,11 @@ const HomeContent = () => {
         </div>
 
         <div>
-          <label className="block text-center mb-1">Date:</label>
+          <label className="block text-sm font-medium leading-6 text-gray-900">Date:</label>
           <input
             type="text"
             name="date"
-            className="p-2 border border-sky-500 rounded-lg w-full"
+            className="cursor-pointer block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm"
             value={form.date}
             onChange={handleChange}
             required
@@ -108,11 +108,11 @@ const HomeContent = () => {
         </div>
 
         <div>
-          <label className="block text-center mb-1">Location:</label>
+          <label className="block text-sm font-medium leading-6 text-gray-900">Location:</label>
           <input
             type="text"
             name="location"
-            className="p-2 border border-sky-500 rounded-lg w-full"
+            className="cursor-pointer block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm"
             value={form.location}
             onChange={handleChange}
             required
@@ -120,36 +120,15 @@ const HomeContent = () => {
         </div>
 
         <div>
-          <label className="block text-center mb-1">Image:</label>
+          <label className="block text-sm font-medium leading-6 text-gray-900">Image:</label>
           <input
             type="file"
             name="image"
             accept="image/*" // Restrict to images
-            className="p-2 border border-sky-500 rounded-lg w-full"
+            className="cursor-pointer block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm"
             onChange={handleImageChange}
           />
         </div>
-
-        {/* <div className="sm:col-span-3">
-          <label htmlFor="status" className="block text-sm font-medium leading-6 text-gray-900">
-            Player Status
-          </label>
-          <select
-            name="status"
-            value={form.status}
-            onChange={handleChange}
-            className="cursor-pointer block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm"
-            required
-          >
-            <option value="" disabled>
-              Status
-            </option>
-            <option>Active</option>
-            <option>Inactive</option>
-            <option>Injury</option>
-            <option>Pending</option>
-          </select>
-        </div> */}
 
         <button
           type="submit"

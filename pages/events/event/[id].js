@@ -2,13 +2,14 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "../../../app/globals.css";
-import Nav from "../../components/navhoopsSub";
+import Nav from "../../components/top";
 import Nav2 from "../../components/navhoops2";
 import Footer from "../../components/footer";
 import { useRouter } from "next/router";
 import Ball from '../../components/ball'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSpinner, faCircleExclamation } from "@fortawesome/free-solid-svg-icons";
+import { faCalendarDay } from "@fortawesome/free-solid-svg-icons";
+import { getImageUrl } from "../../../lib/cloudinary";
 
 const EventDetail = () => {
   const [event, setEvent] = useState(null);
@@ -73,7 +74,7 @@ const EventDetail = () => {
 
   const handleImageError = () => {
     console.error("Image failed to load:", event?.imageUrl);
-    setImageSrc("/fallback-image.jpg");
+    setImageSrc("/bbllogo.jpeg");
   };
 
   if (error) {
@@ -114,54 +115,32 @@ const EventDetail = () => {
       <div className="relative z-40">
         <Nav2 />
       </div>
-      {/* <div className="mx-auto text-center ring-1 w-fit ring-red-300 rounded-lg px-1 mt-20">
-        <div className="text-red-400/90 mt-2 text-sm font-fredoka">
-          <FontAwesomeIcon
-            icon={faCircleExclamation}
-            className="w-4 h-4 text-orange-600 mr-1 text-center"
-          />
-          <div className="text-gray-600">
-            Event details are for informational purposes only.
-          </div>
-        </div>
-      </div> */}
       <div className="h-12"></div>
 
       <div className="pl-8 m-auto mt-28 max-w-4xl lg:grid lg:grid-cols-2 flex flex-col">
         <div className="m-auto">
+          
           {imageSrc && (
-            <img
-              src={imageSrc}
-              alt={event.name || "Event Image"}
-              className="hover:opacity-75 lg:h-full lg:w-[400px] w-[250px] h-full object-cover mt-4 mx-auto rounded-lg mb-8"
-              onError={handleImageError}
-              placeholder="/eight.png"
+            <img 
+              src={getImageUrl(imageSrc, 'medium')} 
+              alt={`${event.name}'s image`} 
+              loading="lazy" 
             />
+
           )}
         </div>
         <div className="p-4 flex flex-col sm:text-wrap mx-auto my-auto">
           <h1 className="text-center pb-2 font-kalnia text-2xl">{event.name}</h1>
           <p className="text-center text-zinc-900/75">{event.description}</p>
           <p className="text-center text-gray-500 mt-1">
-            <strong>Created:</strong> {event.date}
+            <strong>
+              <span className="relative inline-block w-[15px] h-[20px] mr-2">
+                  <FontAwesomeIcon icon={faCalendarDay} className="inline-block mr-2 text-orange-600/75"/>
+              </span>
+              </strong>{event.date}
           </p>
         </div>
       </div>
-
-      {/* <div className="mx-auto text-center mt-4 flex justify-center gap-4">
-        <Link
-          href="/events"
-          className="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors"
-        >
-          Back to Events
-        </Link>
-        <button
-          onClick={handleDelete}
-          className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors hover:scale-110 transition-transform"
-        >
-          Delete Event
-        </button>
-      </div> */}
       <Footer/>
     </div>
   );

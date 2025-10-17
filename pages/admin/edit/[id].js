@@ -2,45 +2,54 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import axios from "axios";
-import '../../../app/globals.css';
+import "../../../app/globals.css";
 
 const EditSubmission = () => {
   const router = useRouter();
   const { id } = router.query;
   const [originalSubmission, setOriginalSubmission] = useState(null);
   const [submission, setSubmission] = useState({
-    Name: "",
-    Position: "",
-    Height: "",
-    Age: "",
-    Status: "",
+    name: "",
+    position: "",
+    team: "",
+    height: "",
+    age: "",
+    status: "",
     imageUrl: "",
   });
   const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
   const [file, setFile] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState(null);
 
   useEffect(() => {
     const fetchSubmission = async () => {
       if (!id) return;
       try {
-        const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/submissions/${id}`);
+        const response = await axios.get(
+          `${process.env.NEXT_PUBLIC_API_URL}/api/submissions/${id}`
+        );
         if (response.data.success) {
           const data = response.data.data;
           setOriginalSubmission(data);
           setSubmission({
-            Name: data.Name || "",
-            Position: data.Position || "",
-            Height: data.Height || "",
-            Age: data.Age !== undefined ? String(data.Age) : "", // Convert to string for input
-            Status: data.Status || "",
+            name: data.Name || "",
+            position: data.Position || "",
+            team: data.Team || "",
+            height: data.Height || "",
+            age: data.Age !== undefined ? String(data.Age) : "",
+            status: data.Status || "",
             imageUrl: data.imageUrl || "",
           });
         } else {
           setError("Failed to load submission");
         }
       } catch (err) {
-        setError("Error fetching submission: " + (err.response?.data?.error || err.message));
+        setError(
+          "Error fetching submission: " +
+            (err.response?.data?.error || err.message)
+        );
       } finally {
         setLoading(false);
       }
@@ -55,145 +64,243 @@ const EditSubmission = () => {
   };
 
   const handleFileChange = (e) => {
-    setFile(e.target.files[0]);
+    const selectedFile = e.target.files[0];
+    if (selectedFile) {
+      setFile(selectedFile);
+      // Create preview URL
+      const url = URL.createObjectURL(selectedFile);
+      setPreviewUrl(url);
+    }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(null);
+    setSaving(true);
 
     if (!originalSubmission) {
       setError("Original submission data not loaded");
-      return;
-    }
-
-    const formData = new FormData();
-    console.log('Original:', originalSubmission);
-    console.log('Updated:', submission);
-
-    // Ensure proper comparison by normalizing types
-    if (submission.Name !== originalSubmission.Name) {
-      console.log('Name changed:', submission.Name);
-      formData.append("name", submission.Name);
-    }
-    if (submission.Position !== originalSubmission.Position) {
-      console.log('Position changed:', submission.Position);
-      formData.append("position", submission.Position);
-    }
-    if (submission.Height !== originalSubmission.Height) {
-      console.log('Height changed:', submission.Height);
-      formData.append("height", submission.Height);
-    }
-    if (submission.Age !== String(originalSubmission.Age)) { // Compare as strings
-      console.log('Age changed:', submission.Age);
-      formData.append("age", submission.Age);
-    }
-    if (submission.Status !== originalSubmission.Status) {
-      console.log('Status changed:', submission.Status);
-      formData.append("status", submission.Status);
-    }
-    if (file) {
-      console.log('Image changed:', file.name);
-      formData.append("image", file);
-    }
-
-    if (formData.entries().next().done) {
-      alert("No changes detected.");
+      setSaving(false);
       return;
     }
 
     try {
-      const response = await axios.put(`http://localhost:8000/api/submissions/${id}`, formData, {
-        headers: { "Content-Type": "multipart/form-data" },
+      const formData = new FormData();
+      
+      // CRITICAL: Add _method for Laravel/PHP PUT request
+      formData.append("_method", "PUT");
+      
+      // Always send all fields
+      formData.append("name", submission.name);
+      formData.append("position", submission.position);
+      formData.append("team", submission.team);
+      formData.append("height", submission.height);
+      formData.append("age", submission.age);
+      formData.append("status", submission.status);
+
+      if (file) {
+        formData.append("image", file);
+      }
+
+      console.log("Submitting update for ID:", id);
+      console.log("Form data:", {
+        name: submission.name,
+        position: submission.position,
+        team: submission.team,
+        height: submission.height,
+        age: submission.age,
+        status: submission.status,
+        hasImage: !!file
       });
-      console.log('Response:', response.data);
+
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/submissions/${id}`,
+        formData,
+        { 
+          headers: { 
+            "Content-Type": "multipart/form-data" 
+          } 
+        }
+      );
+
+      console.log("Update response:", response.data);
+
       if (response.data.success) {
-        alert("Submission updated successfully");
-        router.push("/submissions");
+        alert("Player updated successfully!");
+        router.push("/admin/adminPlayerlist");
       } else {
         setError("Failed to update submission: " + response.data.error);
       }
     } catch (err) {
-      setError("Error updating submission: " + (err.response?.data?.error || err.message));
+      console.error("Update error:", err);
+      setError(
+        "Error updating submission: " +
+          (err.response?.data?.error || err.message)
+      );
+    } finally {
+      setSaving(false);
     }
   };
 
+  // Cleanup preview URL
+  useEffect(() => {
+    return () => {
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+      }
+    };
+  }, [previewUrl]);
+
   if (loading) return <div className="text-center p-4">Loading...</div>;
-  if (error) return <div className="text-center p-4 text-red-500">{error}</div>;
+  if (error && !submission.name) return <div className="text-center p-4 text-red-500">{error}</div>;
 
   return (
     <div className="max-w-2xl mx-auto p-4">
       <h1 className="text-2xl font-bold mb-4">Edit Player Profile</h1>
+      
+      {error && (
+        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+          {error}
+        </div>
+      )}
+
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="Name" className="block text-sm font-medium">Name</label>
+          <label htmlFor="name" className="block text-sm font-medium">
+            Name <span className="text-red-500">*</span>
+          </label>
           <input
             type="text"
-            id="Name"
-            name="Name"
-            value={submission.Name}
+            id="name"
+            name="name"
+            value={submission.name}
             onChange={handleChange}
+            required
             className="mt-1 block w-full p-2 border rounded-lg"
           />
         </div>
+
         <div>
-          <label htmlFor="Position" className="block text-sm font-medium">Position</label>
-          <input
-            type="text"
-            id="Position"
-            name="Position"
-            value={submission.Position}
-            onChange={handleChange}
-            className="mt-1 block w-full p-2 border rounded-lg"
-          />
-        </div>
-        <div>
-          <label htmlFor="Height" className="block text-sm font-medium">Height</label>
-          <input
-            type="text"
-            id="Height"
-            name="Height"
-            value={submission.Height}
-            onChange={handleChange}
-            className="mt-1 block w-full p-2 border rounded-lg"
-          />
-        </div>
-        <div>
-          <label htmlFor="Age" className="block text-sm font-medium">Age</label>
-          <input
-            type="number"
-            id="Age"
-            name="Age"
-            value={submission.Age}
-            onChange={handleChange}
-            className="mt-1 block w-full p-2 border rounded-lg"
-          />
-        </div>
-        <div>
-          <label htmlFor="Status" className="block text-sm font-medium">Status</label>
+          <label htmlFor="position" className="block text-sm font-medium">
+            Position <span className="text-red-500">*</span>
+          </label>
           <select
-            id="Status"
-            name="Status"
-            value={submission.Status}
+            id="position"
+            name="position"
+            value={submission.position}
             onChange={handleChange}
+            required
             className="mt-1 block w-full p-2 border rounded-lg"
           >
+            <option value="">Select Position</option>
+            <option value="Center">Center</option>
+            <option value="Power Forward">Power Forward</option>
+            <option value="Small Forward">Small Forward</option>
+            <option value="Point Guard">Point Guard</option>
+            <option value="Shooting Guard">Shooting Guard</option>
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="team" className="block text-sm font-medium">
+            Team <span className="text-red-500">*</span>
+          </label>
+          <select
+            id="team"
+            name="team"
+            value={submission.team}
+            onChange={handleChange}
+            required
+            className="mt-1 block w-full p-2 border rounded-lg"
+          >
+            <option value="">Select Team</option>
+            <option value="Bungoma Poly">Bungoma Poly</option>
+            <option value="Cheptais Hunters">Cheptais Hunters</option>
+            <option value="Chetambe Bulls">Chetambe Bulls</option>
+            <option value="Team Seven">Team Seven</option>
+            <option value="Jogoo Club">Jogoo Club</option>
+            <option value="FSK Tigers">FSK Tigers</option>
+            <option value="Kisiwa Rockets">Kisiwa Rockets</option>
+            <option value="Malaba Hawks">Malaba Hawks</option>
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="height" className="block text-sm font-medium">
+            Height <span className="text-red-500">*</span>
+          </label>
+          <input
+            type="text"
+            id="height"
+            name="height"
+            value={submission.height}
+            onChange={handleChange}
+            required
+            placeholder="e.g., 6'2&quot;"
+            className="mt-1 block w-full p-2 border rounded-lg"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="age" className="block text-sm font-medium">
+            Age <span className="text-red-500">*</span>
+          </label>
+          <input
+            type="number"
+            id="age"
+            name="age"
+            value={submission.age}
+            onChange={handleChange}
+            required
+            min="0"
+            max="99"
+            className="mt-1 block w-full p-2 border rounded-lg"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="status" className="block text-sm font-medium">
+            Status <span className="text-red-500">*</span>
+          </label>
+          <select
+            id="status"
+            name="status"
+            value={submission.status}
+            onChange={handleChange}
+            required
+            className="mt-1 block w-full p-2 border rounded-lg"
+          >
+            <option value="">Select Status</option>
             <option value="Active">Active</option>
             <option value="Pending">Pending</option>
             <option value="Inactive">Inactive</option>
             <option value="Injury">Injury</option>
           </select>
         </div>
+
         <div>
-          <label htmlFor="image" className="block text-sm font-medium">Image (optional)</label>
-          {submission.imageUrl && (
-            <img
-              src={submission.imageUrl}
-              alt="Current submission image"
-              className="mt-2 max-w-full h-40 rounded-lg object-cover"
-              onError={(e) => (e.target.src = "/fallback-image.jpg")}
-            />
+          <label htmlFor="image" className="block text-sm font-medium mb-2">
+            Player Image
+          </label>
+          
+          {/* Current or Preview Image */}
+          {(previewUrl || submission.imageUrl) && (
+            <div className="mb-3">
+              <p className="text-xs text-gray-600 mb-1">
+                {previewUrl ? "New image preview:" : "Current image:"}
+              </p>
+              <img
+                src={previewUrl || submission.imageUrl}
+                alt="Player image"
+                className="max-w-xs h-48 rounded-lg object-cover border-2 border-gray-300"
+                onError={(e) => {
+                  e.target.src = "/fallback-image.jpg";
+                  console.error("Failed to load image");
+                }}
+              />
+            </div>
           )}
+
           <input
             type="file"
             id="image"
@@ -202,18 +309,26 @@ const EditSubmission = () => {
             className="mt-1 block w-full p-2 border rounded-lg"
             accept="image/*"
           />
+          <p className="text-xs text-gray-500 mt-1">
+            Leave empty to keep current image
+          </p>
         </div>
-        <div className="flex space-x-4">
+
+        <div className="flex space-x-4 pt-4">
           <button
             type="submit"
-            className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
+            disabled={saving}
+            className={`px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors ${
+              saving ? "opacity-50 cursor-not-allowed" : ""
+            }`}
           >
-            Save Changes
+            {saving ? "Saving..." : "Save Changes"}
           </button>
           <button
             type="button"
-            onClick={() => router.push("/submissions")}
-            className="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors"
+            onClick={() => router.push("/admin/adminPlayerlist")}
+            disabled={saving}
+            className="px-6 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors"
           >
             Cancel
           </button>

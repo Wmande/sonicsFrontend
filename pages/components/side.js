@@ -2,7 +2,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowsAlt, faCalendarCheck, faCamera, faExpandArrowsAlt, faPerson, faTimes, faBars } from '@fortawesome/free-solid-svg-icons';
+import { faCalendarCheck, faCamera, faExpandArrowsAlt, faTimes, faBars, faPeopleGroup, faTrophy } from '@fortawesome/free-solid-svg-icons';
 import '../../app/globals.css';
 
 function Side() {
@@ -21,7 +21,7 @@ function Side() {
       const sidebarWidth = 100;
       const paddingRight = 40;
       const initialX = windowWidth - sidebarWidth - paddingRight;
-      setPosition({ x: initialX, y: 330 });
+      setPosition({ x: 10, y: 220 });
     };
 
     updatePosition();
@@ -121,44 +121,77 @@ function Side() {
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
+      className='hidden lg:block md:block'
     >
       <div
-        className={`w-[100px] rounded-xl mx-auto text-center bg-gray-100 tracking-tighter flex flex-col font-kalnia gap-4 py-4 text-gray-800 text-[12px] transition-all duration-300 shadow-xl shadow-indigo-300 ${
-          isOpen ? 'h-[200px]' : 'h-[40px]'
-        }`}
+        className={`w-[100px] rounded-2xl mx-auto text-center bg-white tracking-tighter 
+        flex flex-col font-kalnia gap-4 py-4 text-gray-700 text-[12px] transition-all duration-300 
+        border border-gray-100 shadow-lg ${isOpen ? 'h-[240px]' : 'h-[40px]'}`}
       >
-        <div className="mb-[10px] flex justify-center items-center">
+        <div className="mb-[5px] flex justify-center items-center">
           {isOpen ? (
-            <>
-               <FontAwesomeIcon
-                  icon={faTimes}
-                  className="cursor-pointer text-gray-800 hover:text-orange-500 hover:scale-110 transition-transform w-4 h-4"
-                  onClick={toggleSidebar}
-                />
-            </>
+            <FontAwesomeIcon
+              icon={faTimes}
+              className="cursor-pointer text-gray-600 hover:text-gray-900 hover:scale-110 
+              transition-all duration-200 w-4 h-4"
+              onClick={toggleSidebar}
+            />
           ) : (
             <FontAwesomeIcon
               icon={faBars}
-              className="cursor-pointer text-gray-800 hover:text-orange-500"
+              className="cursor-pointer text-gray-600 hover:text-gray-900 
+              transition-all duration-200"
               onClick={toggleSidebar}
             />
           )}
         </div>
         {isOpen && (
           <>
-            <Link href="/players" className="btn2 hover:text-orange-500">
-              <FontAwesomeIcon icon={faPerson} className="w-5 h-5 mr-[1px] inline-block align-middle" />
-              <span className="inline-block align-middle">Players</span>
+            <Link href="/teams/teams" 
+              className="btn2 px-2 py-1.5 hover:bg-gray-50 rounded-lg transition-all duration-200 
+              text-gray-700 hover:text-gray-900 group">
+              <FontAwesomeIcon 
+                icon={faPeopleGroup} 
+                className="w-5 h-5 mr-[1px] inline-block align-middle group-hover:scale-110 
+                transition-transform" 
+              />
+              <span className="inline-block align-middle">Teams</span>
             </Link>
-            <Link href="/upcomings" className="btn2 hover:text-orange-500">
-              <FontAwesomeIcon icon={faCalendarCheck} className="w-5 h-5 mr-[1px] inline-block align-middle" />
+            <Link href="/upcomings" 
+              className="btn2 px-2 py-1.5 hover:bg-gray-50 rounded-lg transition-all duration-200 
+              text-gray-700 hover:text-gray-900 group">
+              <FontAwesomeIcon 
+                icon={faCalendarCheck} 
+                className="w-5 h-5 mr-[1px] inline-block align-middle group-hover:scale-110 
+                transition-transform" 
+              />
               <span className="inline-block align-middle">Events</span>
             </Link>
-            <Link href="/fullGallery" className="btn2 hover:text-orange-500">
-              <FontAwesomeIcon icon={faCamera} className="w-5 h-5 mr-[1px] inline-block align-middle" />
+            <Link href="/fullGallery" 
+              className="btn2 px-2 py-1.5 hover:bg-gray-50 rounded-lg transition-all duration-200 
+              text-gray-700 hover:text-gray-900 group">
+              <FontAwesomeIcon 
+                icon={faCamera} 
+                className="w-5 h-5 mr-[1px] inline-block align-middle group-hover:scale-110 
+                transition-transform" 
+              />
               <span className="inline-block align-middle">Gallery</span>
             </Link>
-             <FontAwesomeIcon icon={faExpandArrowsAlt} className="mt-3 mx-auto text-bg-danger h-4 w-4 inline-block align-middle" />
+            <Link href="/scores" 
+              className="btn2 px-2 py-1.5 hover:bg-gray-50 rounded-lg transition-all duration-200 
+              text-gray-700 hover:text-gray-900 group">
+              <FontAwesomeIcon 
+                icon={faTrophy} 
+                className="w-5 h-5 mr-[1px] inline-block align-middle group-hover:scale-110 
+                transition-transform" 
+              />
+              <span className="inline-block align-middle">Scores</span>
+            </Link>
+            <FontAwesomeIcon 
+              icon={faExpandArrowsAlt} 
+              className="mt-3 mx-auto text-gray-400 h-4 w-4 inline-block align-middle 
+              animate-pulse" 
+            />
           </>
         )}
       </div>

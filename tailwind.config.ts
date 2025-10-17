@@ -13,6 +13,9 @@ const config: Config = {
         "gradient-conic":
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
+      screens: {
+        'duo': '720px', // Custom for Surface Duo (spanned)
+      },
       fontFamily: {
         'kalnia':['Merriweather', 'serif'],
         'kalnia2':['Libre Baskerville', 'serif'],
@@ -26,6 +29,6 @@ const config: Config = {
       }
     },
   },
-  plugins: [],
+  plugins: [require("@tailwindcss/aspect-ratio")],
 };
 export default config;

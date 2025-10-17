@@ -16,18 +16,15 @@ export default function NavHoops() {
     };
 
     window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <div
       style={{ backgroundColor: navBg }}
-      className={`w-3/4 mx-auto rounded-2xl h-[60px] mt-2 left-0 z-50 transition-colors duration-300`}
+      className="w-2/4 mx-auto mb-2 rounded-2xl h-[40px] left-0 z-50 transition-colors duration-300"
     >
-      <div className="flex flex-row justify-center text-md font-kalnia3 h-20 gap-8 pt-4 uppercase tracking-tighter">
+      <div className="flex justify-center items-center h-full gap-8 uppercase text-sm tracking-tight">
         <Link href="/" className="btn hover:scale-90 hover:text-orange-500 text-stone-200">
           Home
         </Link>

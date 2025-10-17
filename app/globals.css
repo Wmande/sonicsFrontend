@@ -27,19 +27,34 @@
 /* Apply smooth scrolling with delay */
 /* Smooth scrolling for the body */
 html {
-  scroll-behavior: smooth;
-  
+  scroll-behavior: smooth; 
+}
+/* globals.css */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+body{
+ background-color: #f3f4f6;
+}
+.hope{
+  padding-left: 50px;
 }
 
 /* Add these to prevent horizontal scrolling */
-html, body {
-  background-color: #ffffffe7;
-}
 
 /* Ensure components stay within bounds */
 .container {
   max-width: 100%;
   overflow-x: hidden;
+}
+/* Optional for smoother dot animation */
+.dot {
+  transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
 

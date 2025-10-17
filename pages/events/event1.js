@@ -41,10 +41,10 @@ export default function Event1() {
              >
               <div className="mx-auto relative slider-sidediv flex h-fit mt-0 pr-2">
                 <div className="rounded-xl text-base bg-blue-500 h-20 w-20 font-kalnia3 slider-side px-2 -rotate-3 text-center py-4">
-                  Sonics 
+                  Talk to
                 </div>
                 <div className="rounded-xl bg-[url(/ballsvg.jpg)] mx-auto bg-cover slider-sideh h-20 w-24 font-kalnia3 rotate-12 mt-4 px-2 slider-side2">
-                  <div className="pt-4 text-base tracking-tighter">Basketball</div>
+                  <div className="pt-4 text-base tracking-tighter">Us today</div>
                 </div>
               </div>
               <div className="pr-[20px] max-w-full">

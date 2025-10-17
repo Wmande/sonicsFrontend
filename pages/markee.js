@@ -3,6 +3,7 @@ import { storage } from "../firebase";
 import { ref, getDownloadURL, listAll } from "firebase/storage";
 import "../app/animate.css";
 import Image from "next/image";
+import { getImageUrl } from "../lib/cloudinary"; 
 
 export default function Marke() {
   const [gallery, setGallery] = useState([]);
@@ -11,7 +12,7 @@ export default function Marke() {
 
   useEffect(() => {
     const fetchImages = async () => {
-      const storageRef = ref(storage, "sonicsgallery");
+      const storageRef = ref(storage, "bblGallery");
 
       try {
         const res = await listAll(storageRef);
@@ -45,31 +46,28 @@ export default function Marke() {
   }, [gallery]);
 
   return (
-    <div className="relative mt-8 overflow-hidden">
+    <div className="relative mt-4 overflow-hidden">
       <div
         ref={marqueeRef}
-        className="flex flex-row gap-4 animate-marquee hover:pause-marquee"
+        className="flex flex-row gap-2 animate-marquee hover:pause-marquee"
         style={{
           "--animation-duration": `${animationDuration}s`, // Dynamic duration
         }}
       >
         {gallery.map((player, index) => (
           <div key={index} className="">
-            <div className="h-32 w-32 sm:h-40 sm:w-40 md:h-48 md:w-48 lg:h-[200px] lg:w-[200px]">
-              <div className="relative h-32 w-32 sm:h-40 sm:w-40 md:h-48 md:w-48 lg:h-[200px] lg:w-[200px]">
-                <Image
-                  src={player}
-                  alt={`Gallery Image ${index}`}
-                  fill
-                  priority
-                  className="object-cover rounded-xl"
+            <div className="w-[180px] h-[180px] sm:w-[230px] sm:h-[230px] md:w-[280px] md:h-[280px] lg:w-[230px] lg:h-[230px] rounded-xl overflow-hidden">
+                <img
+                  src={getImageUrl(player, 'large')}
+                  alt={`Gallery image ${index + 1}`}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
                 />
               </div>
-            </div>
           </div>
         ))}
         {/* Duplicate the images for seamless looping */}
-        {gallery.map((player, index) => (
+        {/* {gallery.map((player, index) => (
           <div key={`duplicate-${index}`} className="">
             <div className="h-32 w-32 sm:h-40 sm:w-40 md:h-48 md:w-48 lg:h-[200px] lg:w-[200px]">
               <img
@@ -80,7 +78,7 @@ export default function Marke() {
               />
             </div>
           </div>
-        ))}
+        ))} */}
       </div>
       {/* Fade overlays */}
       <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-gray-900 to-transparent pointer-events-none" />

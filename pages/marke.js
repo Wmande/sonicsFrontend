@@ -3,7 +3,7 @@ import { storage } from "../firebase";
 import { ref, getDownloadURL, listAll } from "firebase/storage";
 import "../app/animate.css";
 import "../app/globals.css";
-import Image from "next/image";
+import { getImageUrl } from "../lib/cloudinary";  
 
 export default function Marke() {
   const [gallery, setGallery] = useState([]);
@@ -12,7 +12,7 @@ export default function Marke() {
 
   useEffect(() => {
     const fetchImages = async () => {
-      const storageRef = ref(storage, "sonicsgallery");
+      const storageRef = ref(storage, "bblGallery");
 
       try {
         const res = await listAll(storageRef);
@@ -34,54 +34,59 @@ export default function Marke() {
   }, []);
 
   useEffect(() => {
-    if (marqueeRef.current) {
-      const totalWidth = marqueeRef.current.scrollWidth; // Get total width of images
-      const viewportWidth = window.innerWidth;
+  if (marqueeRef.current) {
+    const totalWidth = marqueeRef.current.scrollWidth;
+    const viewportWidth = window.innerWidth;
 
-      // Calculate duration: Increase speed to ~500px per second (faster than 300px per second)
-      const speedFactor = viewportWidth < 640 ? 500 : 500; // 400px/s on mobile, 500px/s on larger screens
-      const newDuration = totalWidth / speedFactor;
-      setAnimationDuration(newDuration);
-    }
-  }, [gallery]);
+    // Faster scroll on smaller screens
+    const speedFactor =
+      viewportWidth < 640
+        ? 100 // 🟢 mobile: faster (smaller factor)
+        : viewportWidth < 1024
+        ? 300 // 🟡 tablet: medium speed
+        : 500; // 🔵 desktop: slower, smoother
+
+    const newDuration = totalWidth / speedFactor;
+    setAnimationDuration(newDuration);
+  }
+}, [gallery]);
+
 
   return (
-    <div className="relative mt-8 overflow-hidden">
+    <div className="relative overflow-hidden">
       <div
         ref={marqueeRef}
-        className="flex flex-row gap-4 animate-marquee hover:pause-marquee"
+        className="flex flex-row gap-2 animate-marquee hover:pause-marquee"
         style={{
           "--animation-duration": `${animationDuration}s`, // Dynamic duration
         }}
       >
-        {gallery.map((player, index) => (
-          <div key={index} className="">
-            <div className="h-32 w-32 sm:h-40 sm:w-40 md:h-48 md:w-48 lg:h-[200px] lg:w-[200px]">
-             <div className="relative h-32 w-32 sm:h-40 sm:w-40 md:h-48 md:w-48 lg:h-[200px] lg:w-[200px] rounded-xl">
-                  <Image
-                    src={player}
-                    alt={`Gallery Image ${index}`}
-                    fill
-                    priority
-                    className="object-cover rounded-xl"
-                  />
-                </div>
-            </div>
+       {gallery.map((player, index) => (
+        <div key={index} className="flex-shrink-0">
+          <div className="w-[180px] h-[180px] sm:w-[230px] sm:h-[230px] md:w-[280px] md:h-[280px] lg:w-[230px] lg:h-[230px] rounded-xl overflow-hidden">
+            <img
+              src={getImageUrl(player, 'large')}
+              alt={`Gallery image ${index + 1}`}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
           </div>
-        ))}
+        </div>
+))}
+
         {/* Duplicate the images for seamless looping */}
-        {gallery.map((player, index) => (
+        {/* {gallery.map((player, index) => (
           <div key={`duplicate-${index}`} className="">
             <div className="h-32 w-32 sm:h-40 sm:w-40 md:h-48 md:w-48 lg:h-[200px] lg:w-[200px]">
               <img
                 src={player}
-                className="h-32 w-32 sm:h-40 sm:w-40 md:h-48 md:w-48 lg:h-[200px] lg:w-[200px] rounded-xl object-cover relative"
-                alt={`Gallery Image Duplicate ${index}`}
+                alt={`Gallery Image ${index}`}
                 loading="lazy"
+                className="h-32 w-32 sm:h-40 sm:w-40 md:h-48 md:w-48 lg:h-[200px] lg:w-[200px] rounded-xl object-cover"
               />
             </div>
           </div>
-        ))}
+        ))} */}
       </div>
       {/* Fade overlays */}
       <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-gray-900 to-transparent pointer-events-none" />

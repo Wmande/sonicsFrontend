@@ -65,6 +65,8 @@ const Submissions = () => {
       return (
         (filters.name === "" || 
           submission.Name.toLowerCase().includes(filters.name.toLowerCase())) &&
+        (filters.team.length === 0 || 
+           filters.team.includes(submission.Team)) &&
         (filters.position === "" || 
           submission.Position.toLowerCase().includes(filters.position.toLowerCase())) &&
         (filters.height === "" || 
@@ -114,6 +116,11 @@ const Submissions = () => {
 
   return (
     <>
+      <Link href="/" className="inline-block py-4 px-4">
+        <div className="bg-indigo-500 px-4 py-2 rounded-xl text-white hover:scale-110 transition-transform">
+          Back Home
+        </div>
+      </Link>
       <div className="max-w-6xl mx-auto p-4 relative z-10">
         <FilterSubmissions onFilter={handleFilter} onSearch={handleSearch} />
         {filteredSubmissions.length === 0 ? (
@@ -131,14 +138,11 @@ const Submissions = () => {
                 <div className="relative z-10 mx-auto text-center">
                   {submission.imageUrl && (
                     <div className="relative w-[170px] lg:w-[170px] md:w-[170px] h-40 mx-auto mt-1 z-0">
-                      <Image
+                      <img 
                         src={submission.imageUrl}
-                        alt={`${submission.Name}'s image`}
-                        fill
-                        className="rounded-lg object-cover"
-                        placeholder="blur"
-                        blurDataURL="/placeholder-image.jpg"
-                        onError={() => console.error("Image failed to load:", submission.imageUrl)}
+                        alt={`${submission.Name}'s image`} 
+                        loading="lazy"
+                        className="w-full h-full object-cover rounded-lg"
                       />
                     </div>
                   )}
@@ -198,7 +202,7 @@ const Submissions = () => {
                     </p>
                   </div>
                   <div className="mt-1 sm:mt-2 flex justify-center space-x-2">
-                    <Link href={`/players/edit/${submission.id}`}>
+                    <Link href={`/admin/edit/${submission.id}`}>
                       <button className="px-2 sm:px-3 py-0.5 sm:py-1 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-[10px] sm:text-xs">
                         Edit
                       </button>

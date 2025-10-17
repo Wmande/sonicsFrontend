@@ -56,7 +56,7 @@ export default function Hoops() {
       {/* Upcoming Events Section */}
       <section id="event11" className="scroll-content">
         <div className="h-4"></div>
-        <div className="text-center mx-auto mb-8 font-kalnia3 text-2xl">
+        <div className="text-center mx-auto mb-8 text-2xl">
           UPCOMING EVENTS & GAMES
           <div>
           <Slidee/>

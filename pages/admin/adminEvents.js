@@ -4,8 +4,9 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import axios from "axios";
 import "../../app/globals.css";
-import Nav from "../components/navhoopsSub";
-import Nav2 from "../components/navhoops2";
+import Nav from "../components/top";
+import Bot from "../components/bottom";
+import Nav2 from "../components/side";
 import Ball from "../components/ball";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -58,9 +59,11 @@ const EventsList = () => {
 
   return (
     <>
-      <div className="sticky top-0 z-50 mb-28">
-        <Nav />
-      </div>
+       <Link href="/" className="inline-block py-4 px-4">
+        <div className="bg-indigo-500 px-4 py-2 rounded-xl text-white hover:scale-110 transition-transform">
+          Back Home
+        </div>
+      </Link>
       <div className="relative z-40">
         <Nav2 />
       </div>
@@ -81,9 +84,8 @@ const EventsList = () => {
         {!isLoading && !error && events.length > 0 && (
           <div className="">
             {events.map((event) => (
-              <Link
+              <div
                 key={event.id}
-                href={`/events/event/${event.id}`}
                 className="border border-gray-200 rounded-lg p-4 shadow-sm hover:shadow-md hover:cursor-pointer mx-auto text-center transition-shadow flex flex-col lg:grid lg:grid-cols-2 mb-4"
               >
                 {event.imageUrl && (
@@ -124,11 +126,12 @@ const EventsList = () => {
                     </button>
                   </div>
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         )}
       </div>
+      <Bot/>
     </>
   );
 };

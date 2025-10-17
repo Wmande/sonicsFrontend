@@ -12,6 +12,7 @@ import Image from "next/image";
 import Ball from "../components/ball";
 import Nav2 from "../components/navhoops2";
 import FilterSubmissions from "../components/filterPlayers";
+import { getImageUrl } from "../../lib/cloudinary"; 
 
 const Submissions = () => {
   const [submissions, setSubmissions] = useState([]);
@@ -130,17 +131,13 @@ const Submissions = () => {
                 onTouchStart={() => toggleActive(submission.id)}
               >
                 <div className="relative z-10 mx-auto text-center">
-                  {submission.imageUrl && (
+                 {submission.imageUrl && (
                     <div className="relative w-[150px] lg:w-[170px] md:w-[150px] p-2 h-40 mx-auto mt-1 z-0">
-                      <Image
-                        src={submission.imageUrl}
-                        alt={`${submission.Name}'s image`}
-                        fill
-                        className="rounded-lg object-cover"
-                        placeholder="/eight.png"
-                        blurDataURL="/eight.png"
-                        onError={() => console.error("Image failed to load:", submission.imageUrl)}
-                      />
+                      <img 
+                          src={getImageUrl(submission.imageUrl, 'large')} 
+                          alt={`${submission.Name}'s image`} 
+                          loading="lazy" 
+                        />
                     </div>
                   )}
                   <div className="typewriter-line">
